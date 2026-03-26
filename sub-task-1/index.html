@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-bar">
+        <button class="btn btn--pill" id="btn-open-filters">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            FILTERS
+        </button>
+    </div>
+
+    <div id="filter-overlay" class="filter-overlay" aria-hidden="true">
+        <div class="filter-modal" role="dialog" aria-label="Filters">
+            <div class="filter-modal__header">
+                <span>FILTERS</span>
+                <button class="btn btn--icon" id="btn-close-filters" aria-label="Close filters">&#10005;</button>
+            </div>
+            <div class="filter-modal__body">
+                <p class="filter-label">Creation Date</p>
+                <input type="text" id="mobile-filter-from" placeholder="mm/dd/yyyy" class="date-input date-input--full" maxlength="10">
+                <input type="text" id="mobile-filter-to" placeholder="mm/dd/yyyy" class="date-input date-input--full" maxlength="10">
+                <div class="mobile-filter-actions">
+                    <button class="btn btn--apply" id="mobile-btn-apply">APPLY</button>
+                    <button class="btn btn--reset" id="mobile-btn-reset">RESET</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="card" id="main-card">
+        <section class="filter-section" id="filter-section">
+            <p class="filter-label">Creation Date</p>
+            <div class="filter-row">
+                <input type="text" id="filter-from" placeholder="mm/dd/yyyy" class="date-input" maxlength="10">
+                <span class="filter-sep">&ndash;</span>
+                <input type="text" id="filter-to" placeholder="mm/dd/yyyy" class="date-input" maxlength="10">
+                <button class="btn btn--apply" id="btn-apply">APPLY</button>
+                <button class="btn btn--reset" id="btn-reset">RESET</button>
+            </div>
+        </section>
+
+        <div class="table-wrapper">
+            <table id="todo-table">
+                <thead>
+                    <tr>
+                        <th class="col-check"></th>
+                        <th class="col-name sortable" data-col="title">
+                            Name
+                            <span class="sort-arrow" id="sort-arrow-title"></span>
+                        </th>
+                        <th class="col-date sortable" data-col="createdAt">
+                            Creation Date
+                            <span class="sort-arrow" id="sort-arrow-createdAt">&#9660;</span>
+                        </th>
+                        <th class="col-action"></th>
+                    </tr>
+                </thead>
+                <tbody id="todo-tbody">
+                    <tr class="row-loading">
+                        <td colspan="4">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar__actions">
+            <button class="btn btn--save" id="btn-save">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                SAVE
+            </button>
+            <button class="btn btn--close-sidebar" id="btn-close-sidebar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                CLOSE
+            </button>
+        </div>
+        <div class="sidebar__body">
+            <label class="sidebar__label" for="sidebar-textarea">Description</label>
+            <textarea id="sidebar-textarea" placeholder="Enter a description..."></textarea>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
+</body>
+</html>

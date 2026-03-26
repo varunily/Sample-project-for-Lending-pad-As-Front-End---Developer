@@ -1,0 +1,26 @@
+@use 'include/root';
+
+@use 'include/reset';
+
+@use 'include/buttons';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+}
